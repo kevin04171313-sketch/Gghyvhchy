@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>심리 카드 포스</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 20px; margin:0; background:#fff; }
+  h1 { margin-bottom: 20px; }
+  #cardSelector { display: none; margin-top: 20px; }
+  select { font-size: 18px; padding: 10px; margin: 5px; }
+  #result { font-size: 20px; margin-top: 30px; color: #333; line-height:1.6; font-weight:bold; white-space:pre-line; }
+</style>
+</head>
+<body>
+
+<h1>심리 카드 포스</h1>
+
+<div id="cardSelector">
+  <label for="cardSelect">카드를 선택하세요:</label>
+  <select id="cardSelect">
+    <option value="" disabled selected hidden>여기서 선택</option>
+    <!-- 카드 선택창에는 카드 숫자와 무늬 표시 -->
+    <option value="card1">A♠</option><option value="card2">2♦</option><option value="card3">3♣</option>
+    <option value="card4">4♥</option><option value="card5">5♠</option><option value="card6">6♦</option>
+    <option value="card7">7♣</option><option value="card8">8♥</option><option value="card9">9♠</option>
+    <option value="card10">10♦</option><option value="card11">J♣</option><option value="card12">Q♥</option>
+    <option value="card13">K♠</option><option value="card14">A♦</option><option value="card15">2♣</option>
+    <option value="card16">3♥</option><option value="card17">4♠</option><option value="card18">5♦</option>
+    <option value="card19">6♣</option><option value="card20">7♥</option><option value="card21">8♠</option>
+    <option value="card22">9♦</option><option value="card23">10♣</option><option value="card24">J♥</option>
+    <option value="card25">Q♠</option><option value="card26">K♦</option><option value="card27">A♣</option>
+    <option value="card28">2♥</option><option value="card29">3♠</option><option value="card30">4♦</option>
+    <option value="card31">5♣</option><option value="card32">6♥</option><option value="card33">7♠</option>
+    <option value="card34">8♦</option><option value="card35">9♣</option><option value="card36">10♥</option>
+    <option value="card37">J♠</option><option value="card38">Q♦</option><option value="card39">K♣</option>
+    <option value="card40">A♥</option><option value="card41">2♠</option><option value="card42">3♦</option>
+    <option value="card43">4♣</option><option value="card44">5♥</option><option value="card45">6♠</option>
+    <option value="card46">7♦</option><option value="card47">8♣</option><option value="card48">9♥</option>
+    <option value="card49">10♠</option><option value="card50">J♦</option><option value="card51">Q♣</option>
+    <option value="card52">K♥</option>
+  </select>
+</div>
+
+<div id="result"></div>
+
+<script>
+let tapCount = 0;
+let lastTap = 0;
+
+// 3번 터치 감지
+function handleTap(e) {
+    if (e.target.tagName === 'SELECT') return;
+    const now = new Date().getTime();
+    if (now - lastTap < 500) { tapCount++; } else { tapCount = 1; }
+    lastTap = now;
+    if (tapCount === 3) {
+        document.getElementById('cardSelector').style.display = 'block';
+        tapCount = 0;
+    }
+}
+
+document.body.addEventListener('touchend', handleTap);
+document.body.addEventListener('click', handleTap);
+
+// 카드 선택 즉시 닫기 + 심리 메시지 표시
+document.getElementById('cardSelect').addEventListener('change', function() {
+    const card = this.value;
+    document.getElementById('cardSelector').style.display = 'none';
+    document.getElementById('result').innerText = psychMessage[card] || "자연스럽게 마음속에서 선택한 것이 떠오를 것입니다.";
+});
+
+// 카드 연상 메시지 52장 (숫자는 은근히, 스페이드 → 나무, 하트 → 사랑, 다이아 → 돈, 클럽 → 행복)
+const psychMessage = {
+"card1":"처음 한 걸음의 느낌, 마음속에서 나무의 힘을 떠올려 보세요.",
+"card2":"두 번의 흐름 속에서 재물을 상상해 보세요.",
+"card3":"세 번의 즐거운 순간을 마음속에서 느껴보세요.",
+"card4":"네 가지 따뜻한 감정을 떠올리며 사랑을 느껴보세요.",
+"card5":"다섯 번의 힘찬 움직임을 떠올리며 나무의 기운을 느껴보세요.",
+"card6":"여섯 번의 재물 흐름을 마음속에서 느껴보세요.",
+"card7":"일곱 가지 즐거운 느낌을 마음속에서 상상해 보세요.",
+"card8":"여덟 단계의 행복을 마음속에서 느껴보세요.",
+"card9":"아홉 번의 나무의 힘을 마음속에서 떠올리세요.",
+"card10":"열 번의 재물 흐름을 상상하며 마음속에 담아보세요.",
+"card11":"열한 번의 즐거움을 마음속에서 느껴보세요.",
+"card12":"열두 번의 사랑을 마음속에서 조용히 느껴보세요.",
+"card13":"열세 번의 나무의 힘을 마음속에서 느끼며 선택해 보세요.",
+"card14":"처음 한 번의 재물 흐름을 마음속에서 떠올려 보세요.",
+"card15":"두 번의 즐거움과 행복을 마음속에서 느껴보세요.",
+"card16":"세 번의 따뜻한 사랑을 마음속에서 상상해 보세요.",
+"card17":"네 번의 나무의 힘을 마음속에서 느껴보세요.",
+"card18":"다섯 번의 재물 흐름을 마음속에서 떠올리세요.",
+"card19":"여섯 번의 즐거움을 마음속에서 느껴보세요.",
+"card20":"일곱 번의 사랑과 따뜻함을 마음속에서 느껴보세요.",
+"card21":"여덟 번의 나무의 힘을 마음속에서 상상해 보세요.",
+"card22":"아홉 번의 재물 흐름을 마음속에서 느껴보세요.",
+"card23":"열 번의 즐거움을 마음속에서 느껴보세요.",
+"card24":"열한 번의 사랑을 마음속에서 상상해 보세요.",
+"card25":"열두 번의 나무의 힘을 마음속에서 느껴보세요.",
+"card26":"열세 번의 재물 흐름을 마음속에서 떠올리세요.",
+"card27":"처음 한 번의 행복을 마음속에서 느껴보세요.",
+"card28":"두 번의 사랑과 따뜻함을 마음속에서 떠올리세요.",
+"card29":"세 번의 나무의 힘을 마음속에서 상상해 보세요.",
+"card30":"네 번의 재물 흐름을 마음속에서 느껴보세요.",
+"card31":"다섯 번의 즐거움을 마음속에서 떠올리세요.",
+"card32":"여섯 번의 사랑을 마음속에서 상상해 보세요.",
+"card33":"일곱 번의 나무의 힘을 마음속에서 느껴보세요.",
+"card34":"여덟 번의 재물 흐름을 마음속에서 떠올리세요.",
+"card35":"아홉 번의 즐거움을 마음속에서 느껴보세요.",
+"card36":"열 번의 사랑을 마음속에서 상상해 보세요.",
+"card37":"열한 번의 나무의 힘을 마음속에서 느껴보세요.",
+"card38":"열두 번의 재물 흐름을 마음속에서 떠올리세요.",
+"card39":"열세 번의 즐거움을 마음속에서 느껴보세요.",
+"card40":"처음 한 번의 사랑을 마음속에서 상상해 보세요.",
+"card41":"두 번의 나무의 힘을 마음속에서 떠올리세요.",
+"card42":"세 번의 재물 흐름을 마음속에서 느껴보세요.",
+"card43":"네 번의 즐거움을 마음속에서 상상해 보세요.",
+"card44":"다섯 번의 사랑을 마음
